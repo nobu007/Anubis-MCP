@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "long_term": {
-    "summary": "AIエージェント向けワークフロー誘導MCPサーバーとして、テスト緑基盤の上で既知負債を解消し計画を整理し続ける。詳細はORDER.md（正本）とdocs/MILESTONES.md（実行用分解）。",
+    "summary": "AIエージェント向けワークフロー誘導MCPサーバーとして、テスト緑基盤の上で既知負債を解消し計画を整理し続ける。正本はORDER.md、実行用分解はdocs/MILESTONES.md、評価指示はEVAL.md。",
     "source": "ORDER.md",
-    "source_hash": "git-blob:a0929cea7892bc70b79dba263e439213863d94f8",
-    "updated_at": "2026-10-26"
+    "source_hash": "git-blob:a290eb80c6f56ac7808698290a8d69538b7948de",
+    "updated_at": "2026-12-06"
   },
   "short_term": {
-    "summary": "MS-001: npm ci → npx prisma generate → npm test を緑で通し、検証ベースラインを確立する。約30分で検証可能な最初の一手。",
-    "source": "docs/MILESTONES.md#ms-001",
-    "source_hash": "git-blob:f93976c06e7580640abec2808caaae47b1484ffe",
-    "updated_at": "2026-10-26",
+    "summary": "MS-002: step-query.service.ts のステップ進捗取得1経路を既存リポジトリへ移し、MCP 応答と検証ベースラインを保つ。",
+    "source": "docs/MILESTONES.md#ms-002",
+    "source_hash": "git-blob:8fcc25cf8854934545de890bef687017b86b7494",
+    "updated_at": "2026-12-06",
     "status": "not_started"
   },
-  "verified_at": "2026-11-03T02:15:58Z"
+  "verified_at": "2026-12-06T12:51:24Z"
 }
