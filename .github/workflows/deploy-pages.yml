@@ -3,7 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main, master]
-    paths: ['docs/**']
+    paths:
+      - 'docs/**'
+      - '!docs/GOAL.md'
+      - '!docs/MILESTONES.md'
+      - '!docs/PERSONA_REVIEW_LOG.md'
   workflow_dispatch:
 
 permissions:
