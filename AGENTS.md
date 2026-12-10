@@ -9,6 +9,13 @@
 
 ---
 
+## §0 計画と評価の参照（作業開始・再開・成果受入時）
+
+- 作業の**開始・再開・成果受入・段階移行**の前に、長期計画 [`ORDER.md`](ORDER.md) と評価指示 [`EVAL.md`](EVAL.md) を読み、該当項目（`docs/MILESTONES.md` の Acceptance 行）と**現物の証拠**（コマンド出力・件数・exit code）を照合する。
+- 判定は `EVAL.md` §1 の合格／不合格／未確認に従い、証拠がない場合は**未確認**として記録する（未計測と実測ゼロを区別し、証拠のない合格・段階移行を主張しない）。
+- 計画・受入条件・検証入口に実質的な変更が出た場合は、`ORDER.md` / `EVAL.md` / `docs/MILESTONES.md` / `REPO_METADATA.json` を同一変更で更新する。
+- 自律 run の実行規約・権限は `LOOP.md` が担う（本節は参照の追加であり、権限・予算・driver 管理面を変更しない）。
+
 ## §1 最優先ルール —— 着手した作業は最後まで `main` まで届ける
 
 作業ツリーと index は**共有資源**です。バックグラウンドの driver / make-run / subagent が**同時に commit し得る**前提で動きます。
@@ -32,6 +39,7 @@
 
 ### 協調エチケット
 
+- 開始・再開・完了時は [docs/GOAL.md](docs/GOAL.md)、[状態の正本](docs/MILESTONES.md)、[EVAL.md](EVAL.md) を照合し、次の一手を現時点の証拠で判断する。依存待ちは状態の正本に残し、driver に渡す目的には実際に受け入れる成果を書く。
 - **driver の live 管理ドキュメントを直接編集しない**（`docs/GOAL.md` / `docs/GOAL_PLAN.md` / `docs/MEMO.txt` は driver がサイクル中に書き換えます）。意思表示は signal 経由。
 - **mid-edit 変更の再検出**。編集中にファイルが他エージェントに変更されたら、commit 直前に `git diff` / `git status` で検出。Edit が "file modified mid-edit" で失敗したら**再 Read してから再適用**（古い内容で上書きしない）。
 - **役割分担**。並行 dev エージェントが個別 feature 実装を担い、あなたは全体計画・アーキテクチャ・横断修正・文書を担います。**自分が手を入れたものは例外なく main まで**。
