@@ -40,7 +40,6 @@
 ### 協調エチケット
 
 - 開始・再開・完了時は [docs/GOAL.md](docs/GOAL.md)、[状態の正本](docs/MILESTONES.md)、[EVAL.md](EVAL.md) を照合し、次の一手を現時点の証拠で判断する。依存待ちは状態の正本に残し、driver に渡す目的には実際に受け入れる成果を書く。
-
 - **driver の live 管理ドキュメントを直接編集しない**（`docs/GOAL.md` / `docs/GOAL_PLAN.md` / `docs/MEMO.txt` は driver がサイクル中に書き換えます）。意思表示は signal 経由。
 - **mid-edit 変更の再検出**。編集中にファイルが他エージェントに変更されたら、commit 直前に `git diff` / `git status` で検出。Edit が "file modified mid-edit" で失敗したら**再 Read してから再適用**（古い内容で上書きしない）。
 - **役割分担**。並行 dev エージェントが個別 feature 実装を担い、あなたは全体計画・アーキテクチャ・横断修正・文書を担います。**自分が手を入れたものは例外なく main まで**。
