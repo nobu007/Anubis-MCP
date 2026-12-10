@@ -1,5 +1,5 @@
 # the name by which the project can be referenced within Serena/when chatting with the LLM.
-project_name: "20260830-050300-204499"
+project_name: "Anubis-MCP-aihub-20261026-125841-486464"
 
 # list of language servers to start when using the LSP backend; choose from:
 #   ada                    al                     angular                ansible                bash
@@ -51,7 +51,7 @@ activation_command:
 
 # maximum time in seconds to wait for activation_command to complete before killing it (default 180s).
 # must be a positive number.
-activation_command_timeout: 180.0
+activation_command_timeout: 180
 
 # line ending convention to use when writing source files.
 # Possible values: unset (use global setting), "lf", "crlf", or "native" (platform default)
@@ -83,8 +83,7 @@ ls_specific_settings: {}
 #   ls_workspace_folders:
 #     - "./subproject1"
 #     - "./subproject2"
-ls_workspace_folders:
-- "."
+ls_workspace_folders: ["."]
 
 # list of additional workspace folder paths for cross-package reference support.
 # Paths can be absolute or relative to the project root.
