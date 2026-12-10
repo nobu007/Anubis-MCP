@@ -1,5 +1,5 @@
 # the name by which the project can be referenced within Serena/when chatting with the LLM.
-project_name: "Anubis-MCP-aihub-20261026-125841-486464"
+project_name: "Anubis-MCP-aihub-20261026-125841-486464"  # PR branch(HEAD) 側の "Anubis-MCP-aihub-20261024-070958-633836" は upstream 値を採用してここに保持
 
 # list of language servers to start when using the LSP backend; choose from:
 #   ada                    al                     angular                ansible                astro
