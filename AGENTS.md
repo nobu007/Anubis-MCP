@@ -11,9 +11,9 @@
 
 ## §0 計画と評価の参照（作業開始・再開・成果受入時）
 
-- 作業の**開始・再開・成果受入・段階移行**の前に、長期計画 [`ORDER.md`](ORDER.md) と評価指示 [`EVAL.md`](EVAL.md) を読み、該当項目（`docs/MILESTONES.md` の Acceptance 行）と**現物の証拠**（コマンド出力・件数・exit code）を照合する。
+- 作業の**開始・再開・成果受入・段階移行**の前に、全体計画 [`docs/GOAL_LONG_TERM.md`](docs/GOAL_LONG_TERM.md)、短期計画 [`ORDER.md`](ORDER.md) と評価指示 [`EVAL.md`](EVAL.md) を読み、該当項目（`docs/MILESTONES.md` の Acceptance 行）と**現物の証拠**（コマンド出力・件数・exit code）を照合する。
 - 判定は `EVAL.md` §1 の合格／不合格／未確認に従い、証拠がない場合は**未確認**として記録する（未計測と実測ゼロを区別し、証拠のない合格・段階移行を主張しない）。
-- 計画・受入条件・検証入口に実質的な変更が出た場合は、`ORDER.md` / `EVAL.md` / `docs/MILESTONES.md` / `REPO_METADATA.json` を同一変更で更新する。
+- 計画・受入条件・検証入口に実質的な変更が出た場合は、`docs/GOAL_LONG_TERM.md` / `ORDER.md` / `EVAL.md` / `docs/MILESTONES.md` / `REPO_METADATA.json` を同一変更で更新する。
 - 自律 run の実行規約・権限は `LOOP.md` が担う（本節は参照の追加であり、権限・予算・driver 管理面を変更しない）。
 
 ## §1 最優先ルール —— 着手した作業は最後まで `main` まで届ける

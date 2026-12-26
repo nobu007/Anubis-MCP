@@ -2,13 +2,13 @@
 
 ## 正本への参照
 
-- 長期計画は [ORDER.md](../ORDER.md)。
-- 状態と証拠は [MILESTONES.md](MILESTONES.md)。判定手順は [EVAL.md](../EVAL.md)。
+- 全体計画（長期）は [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)。
+- 短期計画は [ORDER.md](../ORDER.md)。状態と証拠は [MILESTONES.md](MILESTONES.md)。判定手順は [EVAL.md](../EVAL.md)。
 
 ## Active Goal
 
-MS-002 の最初の増分として、ステップ進捗の取得1経路を既存リポジトリへ移し、既存の MCP 応答を保つ。完了条件は対象経路の互換性テストと単体テストのベースラインを通すこと。期限は着手から1回の bounded run（30分目安）。
+PLAN-002 の最初の増分 WP-001 として、`step-query.service.ts` の `getStepExecutionHistory(stepId)` を既存の `step-progress.repository` 経由へ移し、既存の MCP 応答を保つ。完了条件は WP-001 の Acceptance（回帰 test と `npm test` 緑）を通すこと。期限は着手から1回の bounded run（30分目安）。
 
 ## Next Action
 
-`step-query.service.ts` のステップ進捗取得と既存 `step-progress.repository` の返り値・失敗条件を照合し、最小の移行箇所を選ぶ。
+Milestone Work: [WP-001](MILESTONES.md#work-wp-001)
