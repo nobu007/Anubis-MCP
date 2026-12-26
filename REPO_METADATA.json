@@ -3,15 +3,15 @@
   "long_term": {
     "summary": "AIエージェント向けワークフロー誘導MCPサーバーとして、テスト緑基盤の上で既知負債を解消し計画を整理し続ける。全体計画はdocs/GOAL_LONG_TERM.md、短期計画はORDER.md、実行用分解はdocs/MILESTONES.md、評価指示はEVAL.md。",
     "source": "docs/GOAL_LONG_TERM.md",
-    "source_hash": "git-blob:0000000000000000000000000000000000000000",
+    "source_hash": "git-blob:70f0098b129f481108d208008e92ed7434e0fa54",
     "updated_at": "2026-12-26"
   },
   "short_term": {
     "summary": "PLAN-002 の WP-001: step-query.service.ts の getStepExecutionHistory を既存 step-progress.repository 経由へ移し、回帰 test と npm test 緑で MCP 応答の互換性を保つ。",
     "source": "ORDER.md",
-    "source_hash": "git-blob:0000000000000000000000000000000000000000",
+    "source_hash": "git-blob:110834d178cf6c077ebc4b410c66ebff99eac4c4",
     "updated_at": "2026-12-26",
     "status": "not_started"
   },
-  "verified_at": "2026-12-06T12:51:24Z"
+  "verified_at": "2026-12-26T05:06:48Z"
 }
