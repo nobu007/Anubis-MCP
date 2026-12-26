@@ -16,18 +16,24 @@
 - 計画・受入条件・検証入口に実質的な変更が出た場合は、`docs/GOAL_LONG_TERM.md` / `ORDER.md` / `EVAL.md` / `docs/MILESTONES.md` / `REPO_METADATA.json` を同一変更で更新する。
 - 自律 run の実行規約・権限は `LOOP.md` が担う（本節は参照の追加であり、権限・予算・driver 管理面を変更しない）。
 
-## §1 最優先ルール —— 着手した作業は最後まで `main` まで届ける
+## §0.5 共通運用標準とワーカー指示（作業開始時）
+
+- 共通運用の仕組みへの接続: 共有のリポ運用標準は tas-repository-standard の `registry/standards.yaml`（カタログ正本）を参照する。共有標準の適用・保守は `repository-standard-maintenance` スキルの手順に従い、共有ルールを本リポジトリへコピーしない。
+- ワーカー指示の正本（コマンド・検証・安全境界・handoff）は [docs/DOT.md](docs/DOT.md)。Dot 役の自己ループ指示は [DOT.md](DOT.md)。
+- commit 時の静的検査は `COMMIT_GUARD.json` と `tools/commit_guard.py` が担う（ルールは宣言のみ、コマンド実行なし）。
+
+## §1 最優先ルール —— 着手した作業は検証後に TAS 標準の公開経路（PR）まで届ける
 
 作業ツリーと index は**共有資源**です。バックグラウンドの driver / make-run / subagent が**同時に commit し得る**前提で動きます。
 
 1. **即 commit**。verify-done したら同ターンで commit。「path 指示を待つ」＝「放棄」。
 2. **path 隔離 add**。`git add <自作業ファイル>` のみ。`git add -A` / `git add .` は**禁止**（他エージェントの in-flight 作業を巻き込む）。
-3. **同ターン push**。commit → `git push` まで1ターンで完結。未 push の local commit は「届いていない」。
-4. **「完了」の定義** = 検証緑 **かつ** `main` 反映済み。「実装したが commit していない」は**未完了**。
+3. **同ターンで公開経路へ渡す**。commit → 設定済み TAS 経路で非draft PR 作成まで1ターンで完結。default branch へ直接 push しない。
+4. **「完了」の定義** = 検証緑 **かつ** 非draft PR が既存の TAS merge scope に入った状態。local commit だけ、clean worktree だけ、未公開の default branch commit は完了ではない。
 
 ### sweep（`make-run`）の実態 —— 未 commit 放置は吸収される
 
-バックグラウンドの `make-run` が未 commit 残差を定期的に一括回収します（例: `chore(make-run): commit N remaining change(s)`）。汎用 catch-all メッセージで**自作業と無関係のファイルも混載**され得ます。未 commit 放置 → 巻き込まれ → driver が上に commit を積む → 履歴書換不可、を防ぐため、**自分が手を入れたものは例外なく即 commit して main まで**。
+バックグラウンドの `make-run` が未 commit 残差を定期的に一括回収します（例: `chore(make-run): commit N remaining change(s)`）。汎用 catch-all メッセージで**自作業と無関係のファイルも混載**され得ます。未 commit 放置 → 巻き込まれ → driver が上に commit を積む → 履歴書換不可、を防ぐため、**自分が手を入れたものは例外なく即 commit して公開経路（PR）まで**。
 
 ---
 
