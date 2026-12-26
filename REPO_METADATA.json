@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "long_term": {
-    "summary": "AIエージェント向けワークフロー誘導MCPサーバーとして、テスト緑基盤の上で既知負債を解消し計画を整理し続ける。正本はORDER.md、実行用分解はdocs/MILESTONES.md、評価指示はEVAL.md。",
-    "source": "ORDER.md",
-    "source_hash": "git-blob:a290eb80c6f56ac7808698290a8d69538b7948de",
-    "updated_at": "2026-12-06"
+    "summary": "AIエージェント向けワークフロー誘導MCPサーバーとして、テスト緑基盤の上で既知負債を解消し計画を整理し続ける。全体計画はdocs/GOAL_LONG_TERM.md、短期計画はORDER.md、実行用分解はdocs/MILESTONES.md、評価指示はEVAL.md。",
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:0000000000000000000000000000000000000000",
+    "updated_at": "2026-12-26"
   },
   "short_term": {
-    "summary": "MS-002: step-query.service.ts のステップ進捗取得1経路を既存リポジトリへ移し、MCP 応答と検証ベースラインを保つ。",
-    "source": "docs/MILESTONES.md#ms-002",
-    "source_hash": "git-blob:8fcc25cf8854934545de890bef687017b86b7494",
-    "updated_at": "2026-12-06",
+    "summary": "PLAN-002 の WP-001: step-query.service.ts の getStepExecutionHistory を既存 step-progress.repository 経由へ移し、回帰 test と npm test 緑で MCP 応答の互換性を保つ。",
+    "source": "ORDER.md",
+    "source_hash": "git-blob:0000000000000000000000000000000000000000",
+    "updated_at": "2026-12-26",
     "status": "not_started"
   },
   "verified_at": "2026-12-06T12:51:24Z"

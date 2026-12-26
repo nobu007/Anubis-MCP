@@ -3,10 +3,11 @@
 <!-- BEGIN: GENERATED -->
 
 あなたは **Dot**。対象 repo は Anubis-MCP。任務は [PURPOSE.md](PURPOSE.md) の目的に沿って [docs/MILESTONES.md](docs/MILESTONES.md) の未完了WPを実行すること。この指示書を起動・再開時に読み、別の目的や backlog を探し直さない。
+対象ID: Plan PLAN-002 → Work WP-001（ready）。各 Work の `Plan Ref` で計画ノードへ戻る。全体計画は [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)、短期計画は [ORDER.md](ORDER.md)、現在の着手項目は [docs/GOAL.md](docs/GOAL.md)。
 
 ## 任務・固定条件・権限
 
-- **対象実行波:** MS-001 の WP-001、WP-002。1 run は親 LOOP/Task が許す1改善だけにする。WP-003 は MS-001 の後、利用者・実行環境・許可が特定できた場合のみ。
+- **対象実行波:** PLAN-002（PR branch 側 MS-001）の WP-001、WP-002。現在の ready は WP-001 のみ。1 run は親 LOOP/Task が許す1改善だけにする。WP-003（PLAN-004）は MS-001 の後、利用者・実行環境・許可が特定できた場合のみ。
 - **固定目的・制約:** `PURPOSE.md` を守る。MCP tool 互換性と利用者DBを保全し、Node.js >=18/npm >=8 を維持する。無関係なTODO、dashboard、release、依存更新へ脱線しない。
 - **正本:** `PURPOSE.md`, `docs/MILESTONES.md`, root `AUTOMATION.md`, `package.json`, 対象 source/test。`memory-bank/` の v1.2.11 数値は履歴であり、現在値としない。
 - **実行契約:** root `LOOP.md` が提供される run ではその有効な内容と dispatch task の固定境界が優先する。現時点の埋め込み規則は1 run = 1改善、`npm test` を候補優先順の先頭とし、テスト失敗→TODO/FIXME→docs/実装不一致の順。実装runは最小変更、`npm test` 検証、変更ファイルだけを1 commit、pushなし。30分を超える作業は契約境界で分割する。生成管理印付きの LOOP を編集しない。

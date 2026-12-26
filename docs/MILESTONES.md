@@ -12,6 +12,17 @@
 
 この基準で `getRoleStepStatistics` は `RoleStepStatistics` 型のすべての数値を0に固定し、`getStepExecutionHistory` は常に空配列を返す。両者は `StepQueryService` 内部以外にコード上の呼出しを確認できなかった。公開API/外部consumerがないとは断定しない。
 
+## Plan ID と Work ID
+
+|Plan ID|計画ノード|Work IDs|
+|---|---|---|
+|PLAN-001|検証ベースライン（`npm test` 緑）の維持 → [ORDER.md](../ORDER.md#計画ノードと-plan-id)|MS-001（main 側、achieved）|
+|PLAN-002|step-query のリポジトリパターン TODO 解消 → [ORDER.md](../ORDER.md#計画ノードと-plan-id)|WP-001、WP-002|
+|PLAN-003|レガシー構想（ローカル RAG）の採否決定 → [ORDER.md](../ORDER.md#計画ノードと-plan-id)|MS-003（main 側）|
+|PLAN-004|MCP 利用者受入境界の確定（conditional）→ [ORDER.md](../ORDER.md#計画ノードと-plan-id)|WP-003|
+
+事業ゴールの内容と Plan ID は ORDER.md 側に置き、本ファイルでは計画ノードへの参照だけを保持する。
+
 ## マイルストーン
 
 |ID|利用者が得る能力・成果|対象WP|完了ゲート|標準作業枠|
@@ -25,22 +36,30 @@
 
 ## 作業カード
 
-### WP-001 | step ごとの実行履歴を永続化済み progress から返す（約30分）
+### Work WP-001
+
+Status: ready
+Task: `src/domains/workflow-rules/services/step-query.service.ts` の `getStepExecutionHistory(stepId)` を `IStepProgressRepository.findByStepId` を使う実装へ置き換え、対象 service の spec に回帰 test を追加する。
+Acceptance: (1) non-empty step fixture の全記録を返すことを test が判定する、(2) `stepId` が repository へ渡る、(3) repository の結果順と内容を変更・捏造しない、(4) エラーを空配列の成功へ握りつぶさない。`npm test -- --runInBand` が exit 0 で、合格件数が MS-001 ベースライン（25 tests）以上。
+
+### WP-001 詳細 | step ごとの実行履歴を永続化済み progress から返す（約30分）
 
 - **主旨**: 現在の空配列 placeholder をなくし、step の履歴照会を実データへ接続する。
+- **Plan Ref**: PLAN-002
 - **ゴール・成果物**: `StepQueryService.getStepExecutionHistory(stepId)` が指定 step の全 `WorkflowStepProgress` を返す実装と回帰 test。
 - **入力・対象**: `src/domains/workflow-rules/services/step-query.service.ts`; `IStepProgressRepository.findByStepId`; `StepProgressRepository.findByStepId`; `src/domains/workflow-rules/repositories/implementations/step-progress.repository.spec.ts` または同ディレクトリの適切な spec。
 - **作業**: 最新 `main`/PR と当該コードを再確認。progress repository を注入し、その既存 query を使う。既存型を保ち、保存 repository が返す最新開始順を維持する。
 - **完了条件（事前AC）**: (1) non-empty step fixture の全記録を返すことを test が判定する、(2) `stepId` が repository へ渡る、(3) repository の結果順と内容を変更・捏造しない、(4) エラーを空配列の成功へ握りつぶさない。
 - **必要検証・証拠**: `npm test -- --runInBand --runTestsByPath domains/workflow-rules/services/step-query.service.spec.ts` の実際の対象 test 結果（Jest `rootDir: src` に対するパス）。差分と commit/PR の実記録を使用する。
-- **依存・着手条件**: MS-001; 読み取り時に未実装 placeholder が残っていること。既に正しく実装され、AC を満たす場合は `not_needed` とし、その commit/test evidence を記録する。
+- **依存・着手条件**: MS-001（PR branch 側、本 WP を含むマイルストーン）。検証ベースラインは main 側 MS-001（achieved）。読み取り時に未実装 placeholder が残っていること（2026-12-26 の main `753d7b3` で確認済み）。既に正しく実装され、AC を満たす場合は `not_needed` とし、その commit/test evidence を記録する。
 - **担当・変更範囲**: Dot。対象 service と必要最小の test/repository wiring のみ。PR #56 は dashboard に関する未着地作業として着手前に再確認し、step history の重複変更があれば waiting にする。
 - **待ち・失敗・再開**: テスト失敗は実出力を保存して一度原因を変えて修正。依存・環境不足はその原因だけ waiting にし、次の独立 ready WP を探す。過去の成功証拠は同条件なら再利用。
 - **条件付き不要の判定**: 最新実装が既に上記ACを満たし、同一条件の有効なテスト結果が確認できるときだけ not_needed。
 
-### WP-002 | role の進捗統計を既存 summary へ接続する（約30分）
+### WP-002 詳細 | role の進捗統計を既存 summary へ接続する（約30分）
 
 - **主旨**: role ごとの進捗が固定ゼロではなく repository の既存集計と一致するようにする。
+- **Plan Ref**: PLAN-002
 - **ゴール・成果物**: `StepQueryService.getRoleStepStatistics(roleId)` の実データ実装と status 別回帰 test。
 - **入力・対象**: `src/domains/workflow-rules/services/step-query.service.ts`; `IStepProgressRepository.getProgressSummary`; `StepProgressSummary` と `StepProgressRepository.getProgressSummary` の既存定義。
 - **作業**: WP-001 配達後、最新コードと既存 summary の status 集計を確認し、repository summary を `RoleStepStatistics` へ明示的に写像する。
@@ -51,9 +70,10 @@
 - **待ち・失敗・再開**: summary の現行意味と公開consumerの期待が矛盾する場合、推測で意味を変えず当該WPを waiting にし、確認した契約差を残す。
 - **条件付き不要の判定**: 現行実装と有効 test がすべてACを満たす場合のみ not_needed。
 
-### WP-003 | 主要 MCP workflow の利用者受入境界を確定する（conditional / 入力確定まで pending）
+### WP-003 詳細 | 主要 MCP workflow の利用者受入境界を確定する（conditional / 入力確定まで pending）
 
 - **主旨**: 実際の client、tool schema、DB state が連続する受入範囲を確定し、live 受入の有無を判定する。
+- **Plan Ref**: PLAN-004
 - **ゴール・成果物**: 対象 client、許可環境、開始→進行→完了の具体的 tool/state 列、失敗時の期待値、利用可能な acceptance evidence を列挙した事前AC判定。新しい常設文書や台帳は作らない。
 - **入力・対象**: `src/domains/workflow-rules/mcp-operations/`, `src/domains/task-management/`, `src/domains/init-rules/`, `package.json`, 既存 CI/PR/run records。
 - **作業**: 実際の公開 tool と既存 test を対応付け、対象 client を既存利用者情報から特定できなければその欠落を明示する。認可された acceptance が可能な場合だけ後続実行候補を確定する。
@@ -81,6 +101,8 @@
 ---
 
 > マージ注記: 上記は PR branch(HEAD) 側の詳細計画（WP-001〜003）、以下は upstream(main) 側の実行用マイルストーン（ORDER.md 正本に基づく MS-001〜003）です。ID の意味が側で異なるため、両方を保持して出典を区別しています。
+>
+> ID の対応: main 側 MS-002（step-query.service.ts のリポジトリパターン TODO 解消）は、PR branch 側 MS-001 の WP-001・WP-002 と同じ対象である。main 側 MS-001 は検証ベースライン（achieved）、PR branch 側 MS-001 は進捗照会の真実性、main 側 MS-003 はレガシー構想の採否、PR branch 側 MS-002 は MCP 利用者受入（WP-003）に対応する。ID は変更せず、この対応で曖昧さを解消する。
 # MILESTONES — Anubis-MCP 実行用マイルストーン
 
 > 長期計画の正本は [ORDER.md](../ORDER.md)。本ファイルはその**実行用の分解**であり、状態・証拠の管理位置である。
@@ -102,6 +124,7 @@ Acceptance: 該当ファイル内の TODO コメントが消え、`npm test` が
 Evidence: `step-query.service.ts` のステップ進捗取得にリポジトリ利用の TODO が残る。MS-001 完了により改修可能。
 Status: planned
 依存: MS-001（テストベースライン）
+実行: PLAN-002 の WP-001 → WP-002（PR branch 側 MS-001）。ready な着手点は WP-001。
 次の作業: 解消後、`grep -rn "TODO\|FIXME" src/` で残負債を再走査し、次の 1 件を LOOP.md の候補順に従って処理する。
 
 ## MS-003: レガシー構想（ローカル RAG）の採否決定
