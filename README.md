@@ -31,7 +31,8 @@
 
 - [Purpose and long-term direction](PURPOSE.md)
 - [Milestones and bounded work](docs/MILESTONES.md)
-- [Dot worker instructions](DOT.md)
+- [Worker instructions (canonical)](docs/DOT.md)
+- [Dot persona loop instructions](DOT.md)
 
 ## **QUICK START**
 
